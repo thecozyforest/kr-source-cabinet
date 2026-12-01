@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#263f36"><title>판본서가 · 작품 수록처 색인</title><link rel="icon" href="./mark.png"><link rel="stylesheet" href="./app.css"><script defer src="./app.js"></script></head>
+<body><header class="mast"><div class="brand"><span class="books" aria-hidden="true"><i></i><i></i><i></i></span>판본서가</div><div class="filebar"><button id="import">파일 합치기</button><button id="export" disabled>내 색인 저장</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main><section class="intro"><div><h1>작품 수록처 색인</h1><p>작품을 어디서, 어느 판본의 몇 쪽에서 보았는지 기록하세요.</p></div><button class="primary" id="create"><b aria-hidden="true">＋</b> 수록 카드 작성</button></section>
+<section class="worktable"><div class="drawer">
+<div class="shelves" aria-label="서가 선택"><button id="myShelf" aria-pressed="false">내 서가 <span id="myCount">0</span></button><button id="demoShelf" aria-pressed="true">예시 서가</button></div>
+<label class="searchlabel" for="search">카드 찾기</label><div class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="작품명, 작가, 단원, 쪽수"></div>
+<div class="filterline"><label for="filter">확인 상태</label><select id="filter"><option value="all">전체</option><option value="pending">확인 전</option><option value="checked">직접 대조함</option></select></div>
+<div id="results" aria-label="검색 결과"></div><p id="listCount" class="listcount"></p></div>
+<div class="display"><div class="displaytop"><span id="viewName">예시 카드</span><button id="print">검색 결과 인쇄</button></div><article id="card" aria-live="polite"></article><p id="shelfNote" class="shelfnote"></p><p class="status" id="note" role="status"></p></div>
+</section></main><div id="paper"></div>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="cardForm" autocomplete="off"><div class="modalhead"><h2 id="editorTitle">수록 카드 작성</h2><button type="button" id="close" aria-label="편집 창 닫기">닫기</button></div><div class="fields">
+<label>작품명 <em>필수</em><input required id="name" maxlength="180"></label><label>작가<input id="writer" maxlength="120"></label>
+<label>수록 자료명 <em>필수</em><input required id="volume" maxlength="260" placeholder="교과서·선집·자료집 이름"></label><label>판본·발행 정보<input id="edition" maxlength="240" placeholder="판차, 출판사, 발행 연도"></label>
+<label>권·단원·쪽<input id="position" maxlength="240" placeholder="예) 2단원, 46–48쪽"></label><label>수록 범위<select id="coverage"><option>미확인</option><option>전문</option><option>발췌</option><option>번역·재구성</option></select></label>
+<label>확인 상태<select id="verified"><option value="pending">확인 전</option><option value="checked">직접 대조함</option></select></label><label>대조한 날짜<input type="date" id="checkedOn"></label>
+<label class="full">출처·확인 경로<input id="sourceRef" maxlength="800" placeholder="직접 대조한 책이나 원자료의 위치"></label><label class="full">찾아볼 대목·메모<textarea id="memo" rows="2" maxlength="2400"></textarea></label>
+</div><p class="status" id="formNote" role="status"></p><div class="modalfoot"><span>등록한 카드는 내 서가에서 볼 수 있습니다.</span><button class="primary" type="submit">카드 등록</button></div></form></dialog>
+</body></html>
